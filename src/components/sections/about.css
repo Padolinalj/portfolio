@@ -1,0 +1,256 @@
+﻿/* ───────────── About · exploded stack (pure HTML/CSS 3D) + whoami terminal ─────────────
+   Tweak here. */
+.stk {
+  /* slab colours (r g b) — bottom → top */
+  --slab-db: 30 64 175;
+  --slab-api: 47 91 255;
+  --slab-app: 150 178 255;
+  --slab-size: clamp(150px, 18vw, 250px); /* slab edge length */
+  --gap-min: 14px;                         /* gap when stacked tight */
+  --gap: clamp(48px, 8vw, 104px);          /* extra gap when fully exploded */
+  --packet-speed: 1.6s;                    /* one packet trip DB → API (and API → App) */
+  --explode: 1;                            /* 0 = tight, 1 = exploded (scroll drives it) */
+  --tx: 0deg;                              /* mouse tilt (set by JS) */
+  --ty: 0deg;
+
+  --step: calc(var(--gap-min) + var(--gap) * var(--explode));
+  --proj: 0.848; /* sin(58deg): how much a z-offset moves up on screen at this iso angle */
+  --cx: 40%;     /* horizontal centre of the stack (labels sit to its right) */
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 38rem;
+  margin-inline: auto;
+  perspective: 1600px;
+}
+.stk-scene { position: absolute; left: var(--cx); top: 50%; translate: -50% -50%; transform-style: preserve-3d; }
+@media (max-width: 767px) {
+  .stk { --slab-size: clamp(120px, 38vw, 170px); --gap: clamp(30px, 8vw, 56px); --cx: 38%; }
+}
+
+.stk-tilt {
+  transform: rotateX(var(--tx)) rotateY(var(--ty));
+  transform-style: preserve-3d;
+}
+/* the iso plane; shifted so the whole stack stays centred while it explodes */
+.stk-iso {
+  position: relative;
+  width: var(--slab-size);
+  height: var(--slab-size);
+  transform: rotateX(58deg) rotateZ(-45deg);
+  transform-style: preserve-3d;
+}
+
+.stk-slab {
+  --c: var(--slab-db);
+  --lift: 0px;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  padding: 9%;
+  border-radius: 14px;
+  border: 1px solid rgb(var(--c) / 0.95);
+  background:
+    radial-gradient(circle at 30% 25%, rgb(var(--c) / 0.34), transparent 65%),
+    linear-gradient(135deg, rgb(var(--c) / 0.3), rgb(var(--c) / 0.1));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    inset 0 0 28px rgb(var(--c) / 0.35),
+    0 24px 50px -22px rgb(var(--c) / 0.7);
+  -webkit-backdrop-filter: blur(2px);
+  color: #fff;
+  text-align: left;
+  cursor: default;
+  transform: translateZ(calc((1 - var(--i)) * var(--step) * -1 + var(--lift)));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+  outline: none;
+}
+.stk-slab[data-layer="api"] { --c: var(--slab-api); }
+.stk-slab[data-layer="app"] { --c: var(--slab-app); }
+.stk-slab.is-active,
+.stk-slab:focus-visible {
+  --lift: 12px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.3),
+    inset 0 0 40px rgb(var(--c) / 0.6),
+    0 30px 70px -18px rgb(var(--c) / 0.95);
+}
+.stk-slab:focus-visible { border-color: #fff; }
+.stk-slab-code {
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.85);
+}
+.stk-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.stk-chip {
+  padding: 4px 7px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  background: rgb(255 255 255 / 0.1);
+  font: 600 clamp(8px, 0.75vw, 11px)/1 var(--font-sans);
+  white-space: nowrap;
+}
+/* light mode: slabs a touch deeper so the white text keeps AA on paper */
+:root:not([data-theme="dark"]) .stk-slab {
+  background:
+    radial-gradient(circle at 30% 25%, rgb(var(--c) / 0.75), transparent 70%),
+    linear-gradient(135deg, rgb(var(--c) / 0.9), rgb(var(--c) / 0.62));
+}
+:root:not([data-theme="dark"]) .stk-slab[data-layer="app"] { --c: 79 110 230; }
+
+/* 2D overlay: labels with leader lines + connectors with packets.
+   Slab i sits (1 - i) * step * proj below/above the centre on screen. */
+.stk-overlay { position: absolute; inset: 0; pointer-events: none; }
+.stk-label {
+  position: absolute;
+  left: calc(var(--cx) + var(--slab-size) * 0.72);
+  right: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(calc((1 - var(--i)) * var(--step) * var(--proj) - 50%));
+  opacity: clamp(0, calc((var(--explode) - 0.35) * 2.2), 1);
+}
+.stk-label-line { flex: 0 0 clamp(16px, 4vw, 48px); height: 1px; border-top: 1px dashed currentColor; opacity: 0.5; }
+.stk-label-text { display: grid; gap: 3px; }
+.stk-label-tip {
+  font-size: 0.8rem;
+  color: var(--fg);
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stk-label.is-active .stk-label-tip { opacity: 1; transform: none; }
+@media (max-width: 767px) {
+  .stk-label-sub, .stk-label-tip, .stk-chips { display: none; }
+}
+.stk-label.is-active .label-mono { color: var(--accent-text); }
+
+.stk-wire {
+  position: absolute;
+  left: var(--cx);
+  top: 50%;
+  width: 2px;
+  margin-left: -1px;
+  height: calc(var(--step) * var(--proj));
+  /* wire i runs from slab i up to slab i+1 */
+  transform: translateY(calc(var(--i) * var(--step) * var(--proj) * -1));
+  background: linear-gradient(to top, rgb(var(--slab-db) / 0.6), rgb(var(--slab-api) / 0.7));
+  overflow: hidden;
+  opacity: clamp(0, calc((var(--explode) - 0.2) * 3), 1);
+}
+.stk-packet {
+  position: absolute;
+  inset: 0;
+  animation: stk-packet var(--packet-speed) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: calc(var(--i) * var(--packet-speed) / 2);
+}
+.stk-packet::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px 2px rgb(var(--slab-api) / 0.9);
+}
+@keyframes stk-packet {
+  0% { transform: translateY(100%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+.stk.is-paused .stk-packet { animation-play-state: paused; }
+
+/* bio phrases linked to the slabs */
+.bio-link {
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+.bio-link.is-active {
+  color: var(--accent-text);
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ── whoami terminal (always dark, like a real terminal) ── */
+.term {
+  --type-ms: 14; /* typing speed: ms per character */
+  border-radius: 1rem;
+  border: 1px solid rgb(244 242 238 / 0.12);
+  background: #0b0f17;
+  color: #f4f2ee;
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.5);
+  overflow: hidden;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgb(244 242 238 / 0.08);
+  font: 500 11px/1 var(--font-mono);
+  color: #a9adb6;
+}
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+.term-bar span { margin-left: 8px; }
+.term-body {
+  display: grid;
+  gap: 8px;
+  padding: 18px 18px 20px;
+  font: 400 0.84rem/1.5 var(--font-mono);
+}
+.term-row {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+.term-key { color: #8aa5ff; }
+.term-prompt { color: #7ee2a8; margin-right: 0.6ch; }
+.term-ok {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  vertical-align: 1px;
+}
+.term-ok::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: term-ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes term-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+.term-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: #f4f2ee;
+  animation: term-blink 1s steps(1) infinite;
+}
+@keyframes term-blink { 50% { opacity: 0; } }
+@media (max-width: 479px) {
+  .term-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stk { --explode: 1 !important; --tx: 0deg !important; --ty: 0deg !important; }
+  .stk-packet { display: none; }
+  .stk-slab, .stk-label-tip { transition: none; }
+  .term-ok::after, .term-caret { animation: none; }
+}
+

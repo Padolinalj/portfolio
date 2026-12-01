@@ -1,0 +1,245 @@
+/* ───────────── Live build canvas ─────────────
+   Everything here is only active after the module starts (html.lb-on),
+   and never with reduced motion. */
+
+/* Overlay: above content, below the progress bar (120) and modals (130). */
+.lb-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+/* Targets before an agent touches them, and their reveal. */
+html.lb-on .lb-pending {
+  opacity: 0.15 !important;
+  translate: 0 8px;
+}
+html.lb-on .lb-revealing {
+  transition:
+    opacity 0.4s var(--ease-out-expo),
+    translate 0.4s var(--ease-out-expo) !important;
+}
+
+/* Not-yet-typed characters (CSS Custom Highlight API). */
+::highlight(lb-untyped) {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  text-decoration-color: transparent;
+}
+
+/* Agent cursor + name pill */
+.lb-agent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.lb-agent.is-on {
+  opacity: 1;
+  will-change: transform;
+}
+.lb-agent svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: -2px 0 0 -3px; /* put the arrow tip on the point */
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35));
+}
+.lb-agent-pill {
+  position: absolute;
+  left: 15px;
+  top: 17px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #fff;
+  font: 600 11px/1.5 var(--font-sans);
+  white-space: nowrap;
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.5);
+}
+
+/* Selection box */
+.lb-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: opacity 0.3s ease;
+}
+.lb-box-frame {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--c);
+  background: color-mix(in srgb, var(--c) 6%, transparent);
+  transform-origin: 0 0;
+  transform: scale(0);
+  transition: transform var(--lb-draw, 400ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lb-box.is-drawn .lb-box-frame {
+  transform: none;
+}
+.lb-h {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border: 1px solid var(--c);
+}
+.lb-box-tag {
+  position: absolute;
+  left: 0;
+  padding: 3px 5px;
+  border-radius: 3px;
+  background: var(--c);
+  color: #fff;
+  font: 500 10px/1 var(--font-mono);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s ease 0.15s;
+}
+.lb-box-dim {
+  top: calc(100% + 6px);
+}
+.lb-box-label {
+  bottom: calc(100% + 6px);
+}
+.lb-box.is-drawn .lb-box-tag {
+  opacity: 1;
+}
+.lb-box.is-out {
+  opacity: 0;
+}
+
+/* I-beam caret while typing */
+.lb-caret {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  margin-left: 1px;
+  background: var(--c);
+  will-change: transform;
+  animation: lb-blink 0.9s steps(1) infinite;
+}
+.lb-caret::before,
+.lb-caret::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  width: 8px;
+  height: 2px;
+  background: var(--c);
+}
+.lb-caret::before { top: 0; }
+.lb-caret::after { bottom: 0; }
+@keyframes lb-blink { 50% { opacity: 0.2; } }
+
+/* HUD */
+.lb-hud {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  z-index: 116;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 7px 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(14 17 22 / 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.6);
+  color: #f4f2ee;
+  font: 500 11px/1 var(--font-mono);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 140%);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0s linear 0.6s;
+}
+.lb-hud.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0s;
+}
+.lb-hud-dots {
+  display: flex;
+  padding-left: 6px;
+}
+.lb-hud-dots i {
+  width: 14px;
+  height: 14px;
+  margin-left: -6px;
+  border-radius: 50%;
+  border: 2px solid #0e1116;
+}
+.lb-hud-count {
+  font-variant-numeric: tabular-nums;
+}
+.lb-hud-bar {
+  position: relative;
+  width: 84px;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.15);
+}
+.lb-hud-bar i {
+  position: absolute;
+  inset: 0;
+  background: #2f5bff;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.lb-hud-chip {
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgb(47 91 255 / 0.22);
+  color: #a9bcff;
+}
+.lb-hud.is-complete .lb-hud-chip {
+  background: rgb(22 163 74 / 0.22);
+  color: #86efac;
+}
+.lb-hud-skip {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.1);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.lb-hud-skip:hover { background: rgb(255 255 255 / 0.18); }
+.lb-hud-skip:focus-visible { outline: 2px solid #8aa5ff; outline-offset: 2px; }
+.lb-hud-skip:disabled { opacity: 0.4; cursor: default; }
+
+/* Touch: smaller HUD (keeps a 40px tap target for Skip) */
+.lb-hud.is-touch {
+  gap: 8px;
+  padding: 5px 5px 5px 10px;
+  font-size: 10px;
+}
+.lb-hud.is-touch .lb-hud-bar { width: 44px; }
+.lb-hud.is-touch .lb-hud-chip { display: none; }
+.lb-hud.is-touch .lb-hud-skip { min-height: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-layer,
+  .lb-hud { display: none !important; }
+  html.lb-on .lb-pending { opacity: 1 !important; translate: none; }
+}

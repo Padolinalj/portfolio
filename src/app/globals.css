@@ -1,0 +1,473 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ───────────── Tokens ───────────── */
+:root {
+  --paper: #f4f2ee;
+  --ink: #0e1116;
+  --cobalt: #2f5bff;
+  --tangerine: #ff7a1a;
+
+  --bg: var(--paper);
+  --bg-elev: #fbfaf7;
+  --fg: var(--ink);
+  --fg-muted: #4a4f59;
+  --line: rgb(14 17 22 / 0.14);
+  --accent: var(--cobalt);
+  --accent-text: #2549e0; /* AA on paper for small text */
+  --on-accent: #ffffff;
+  --spark: var(--tangerine);
+  --dot: rgb(14 17 22 / 0.11);
+  --grain-opacity: 0.06;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 4.5rem;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --bg-elev: #161a21;
+  --fg: #f4f2ee;
+  --fg-muted: #a9adb6;
+  --line: rgb(244 242 238 / 0.14);
+  --accent: var(--cobalt);
+  --accent-text: #8aa5ff; /* AA on ink for small text */
+  --dot: rgb(244 242 238 / 0.08);
+  --grain-opacity: 0.08;
+  color-scheme: dark;
+  /* re-resolve the text colour, so a dark-scoped element (e.g. the navbar over the
+     poster hero in light mode) doesn't inherit the light theme's ink */
+  color: var(--fg);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-spark: var(--spark);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-poster: var(--font-anton), "Arial Narrow", Impact, sans-serif;
+  --font-script: var(--font-caveat), "Segoe Script", cursive;
+
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: var(--nav-h);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    transition: background-color 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo);
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+}
+
+/* ───────────── Utilities ───────────── */
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 120rem;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility text-display-xl {
+  font-size: clamp(3.25rem, 13vw, 14rem);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+}
+
+/* Hero name: sized so it stays clear of the 3D stack on desktop */
+@utility text-display-hero {
+  font-size: clamp(3rem, 12.5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  @media (min-width: 1024px) {
+    font-size: clamp(4.5rem, 7.2vw, 9rem);
+  }
+}
+
+@utility text-display-lg {
+  font-size: clamp(2.5rem, 7.5vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+@utility text-display-md {
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+/* Faint blueprint dot grid */
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.75rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  transition: top 0.3s var(--ease-out-expo);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ───────────── Film grain ───────────── */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 90;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-6%, 4%); }
+  40% { transform: translate(5%, -7%); }
+  60% { transform: translate(-3%, 8%); }
+  80% { transform: translate(7%, 2%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ───────────── Hero letters (CSS so they work without JS and SSR cleanly) ───────────── */
+.hero-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(70%);
+  filter: blur(14px);
+  will-change: transform, filter, opacity;
+}
+
+html.is-ready .hero-char {
+  animation: char-rise 1.25s var(--ease-out-expo) forwards;
+  animation-delay: calc(var(--i, 0) * 45ms + 80ms);
+}
+
+@keyframes char-rise {
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.fade-in-ready {
+  opacity: 0;
+  transform: translateY(16px);
+}
+html.is-ready .fade-in-ready {
+  animation: fade-up 1s var(--ease-out-expo) forwards;
+  animation-delay: var(--delay, 0.6s);
+}
+@keyframes fade-up {
+  to { opacity: 1; transform: none; }
+}
+
+/* ───────────── Poster hero ─────────────
+   Entrance is pure CSS keyed to html.is-ready (set by the preloader, or before
+   paint on repeat visits), so the hero renders in its final layout without JS
+   and nothing shifts. Parallax uses the separate `translate` property so it
+   never fights the entrance `transform`. */
+/* Follows the site theme: paper in light mode, near-black in dark mode. */
+.poster-hero {
+  --mx: 0;
+  --my: 0;
+  --hero-bg: var(--paper);
+  --glow-in: rgb(47 91 255 / 0.18);
+  --glow-mid: rgb(47 91 255 / 0.06);
+  --photo-shadow: rgb(14 17 22 / 0.22);
+  --noise-opacity: 0.05;
+  --noise-blend: multiply;
+
+  /* ── Design-canvas grid · tweak here ── */
+  --grid-cell: 32px;                          /* 48px from 768px up (below) */
+  --grid-line: rgb(14 17 22 / 0.065);         /* light mode lines */
+  --grid-line-hot: rgb(14 17 22 / 0.16);      /* lines inside the mouse spotlight */
+  --grid-mark: rgb(14 17 22 / 0.3);           /* the corner "+" marks */
+  --spot-size: 300px;                         /* spotlight diameter */
+  --live-cell: rgb(47 91 255 / 0.1);          /* random "live" cell fill */
+  /* grid origin = the container's left edge, so lines meet the text column */
+  --gx: calc(max(0px, (100vw - 120rem) / 2) + clamp(1rem, 4vw, 4rem));
+
+  background-color: var(--hero-bg);
+  transition: background-color 0.5s var(--ease-out-expo);
+}
+@media (min-width: 768px) {
+  .poster-hero { --grid-cell: 48px; }
+}
+[data-theme="dark"] .poster-hero {
+  --hero-bg: #07090c;
+  --glow-in: rgb(47 91 255 / 0.34);
+  --glow-mid: rgb(47 91 255 / 0.1);
+  --photo-shadow: rgb(0 0 0 / 0.55);
+  --noise-opacity: 0.07;
+  --noise-blend: overlay;
+  --grid-line: rgb(244 242 238 / 0.055);
+  --grid-line-hot: rgb(244 242 238 / 0.15);
+  --grid-mark: rgb(244 242 238 / 0.28);
+  --live-cell: rgb(47 91 255 / 0.12);
+}
+
+/* Layer 1 · graph-paper grid, strongest around the centre/photo, gone at the edges + bottom */
+.poster-grid {
+  -webkit-mask-image:
+    radial-gradient(ellipse 72% 68% at 50% 44%, #000 30%, transparent 82%),
+    linear-gradient(to bottom, #000 58%, transparent 96%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(ellipse 72% 68% at 50% 44%, #000 30%, transparent 82%),
+    linear-gradient(to bottom, #000 58%, transparent 96%);
+  mask-composite: intersect;
+}
+.poster-grid-lines,
+.poster-spot-inner {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+  background-position: var(--gx) 0;
+}
+/* Spotlight: a circle that slides with the mouse (transform), while the brighter grid
+   inside slides the opposite way (transform) so it stays locked to the page grid. */
+.poster-spot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--spot-size);
+  height: var(--spot-size);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  -webkit-mask-image: radial-gradient(circle closest-side, #000, rgb(0 0 0 / 0.5) 55%, transparent);
+  mask-image: radial-gradient(circle closest-side, #000, rgb(0 0 0 / 0.5) 55%, transparent);
+}
+.poster-spot.is-on { opacity: 1; will-change: transform; }
+.poster-spot-inner {
+  --grid-line: var(--grid-line-hot);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: max(100svh, 40rem);
+  will-change: transform;
+}
+/* Live cells + build "snap" highlights (opacity only) */
+.poster-cell,
+.poster-snap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.poster-cell { background: var(--live-cell); }
+.poster-snap {
+  --c: #2f5bff;
+  transition-duration: 0.35s;
+  background-color: color-mix(in srgb, var(--c) 8%, transparent);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--c) 32%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--c) 32%, transparent) 1px, transparent 1px);
+  background-size: var(--grid-cell) var(--grid-cell);
+  border-right: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--c) 32%, transparent);
+}
+.poster-cell.is-on,
+.poster-snap.is-on { opacity: 1; }
+.poster-snap.is-out { opacity: 0; transition-duration: 0.7s; }
+/* Figma-ruler style "+" at a few intersections */
+.poster-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 11px;
+  height: 11px;
+  margin: -5px 0 0 -5px;
+  background:
+    linear-gradient(var(--grid-mark), var(--grid-mark)) center / 1px 100% no-repeat,
+    linear-gradient(var(--grid-mark), var(--grid-mark)) center / 100% 1px no-repeat;
+}
+@media (prefers-reduced-motion: reduce) {
+  .poster-spot,
+  .poster-cell,
+  .poster-snap { display: none !important; }
+}
+.poster-glow {
+  background: radial-gradient(ellipse 55% 60% at 50% 62%, var(--glow-in), var(--glow-mid) 45%, transparent 72%);
+}
+.poster-noise {
+  opacity: var(--noise-opacity);
+  mix-blend-mode: var(--noise-blend);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.poster-word {
+  /* line box tall enough for Anton's round letters (the O's dip below the baseline);
+     overflow stays hidden for the letter-rise intro */
+  padding: 0.03em 0 0.07em;
+  font-size: clamp(5.25rem, 21vw, 21rem);
+  /* small laptops: a smaller word so it clears the text column */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    font-size: 15vw;
+  }
+  line-height: 0.86;
+  letter-spacing: -0.015em;
+  color: var(--accent);
+}
+/* Shadow lives on the wrapper: a filter on the same element as the mask
+   paints a lighter box behind the photo in Chromium. */
+.poster-photo-wrap { filter: drop-shadow(0 30px 60px var(--photo-shadow)); }
+.poster-photo {
+  /* fade the bottom (no hard edge) and soften the outer shoulders */
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to top, transparent 0%, #000 24%), linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect;
+}
+/* a soft halo in the hero background colour keeps text readable where it crosses the photo or the word */
+.poster-text-shadow { text-shadow: 0 0 2px var(--hero-bg), 0 2px 18px var(--hero-bg); }
+
+.ph-par {
+  translate: calc(var(--mx) * var(--depth, 0) * 1px) calc(var(--my) * var(--depth, 0) * 1px);
+}
+/* parallax only after the intro */
+html.build-pending .ph-par,
+html.build-running .ph-par { translate: none; }
+
+/* Soft accent glow right behind the photo */
+.poster-photo-glow {
+  background: radial-gradient(ellipse 46% 50% at 50% 42%, rgb(47 91 255 / 0.28), rgb(47 91 255 / 0.08) 55%, transparent 75%);
+}
+[data-theme="dark"] .poster-photo-glow {
+  background: radial-gradient(ellipse 46% 50% at 50% 42%, rgb(47 91 255 / 0.45), rgb(47 91 255 / 0.12) 55%, transparent 75%);
+}
+
+/* ── Hero intro gate ──
+   <html class="build-pending"> is set by the boot script before first paint (motion allowed only).
+   Every [data-build] element of the hero stays hidden until the master timeline (heroIntro.ts)
+   takes over; the background + grid are the canvas and stay visible. Failsafe: the boot script
+   removes the class after 2.5s if the intro never armed, so the hero is never blank. */
+html.build-pending .poster-hero [data-build] { opacity: 0; }
+
+/* gentle float for the sparkles / cursors (runs on an inner element) */
+.ph-float { animation: ph-float 6s ease-in-out infinite; animation-delay: var(--f, 0s); }
+@keyframes ph-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(6deg); }
+}
+
+/* Typing caret */
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  translate: 0 0.12em;
+  background: var(--spark);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Page enter (route transitions).
+   Fill-mode "backwards" (not "both") so no transform lingers after the animation:
+   a lingering transform would become the containing block for position:fixed
+   children and break ScrollTrigger pinning. */
+.page-enter {
+  animation: page-in 0.9s var(--ease-out-expo) backwards;
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Marquee */
+.marquee-track { will-change: transform; }
+
+/* ───────────── Reduced motion ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .grain { animation: none; }
+  .hero-char, .fade-in-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+  .caret { animation: none; }
+  .ph-float { animation: none !important; }
+  .ph-par { translate: none !important; }
+  html.build-pending .poster-hero [data-build] { opacity: 1; }
+}
+
+/* Sections focused programmatically after anchor navigation */
+[tabindex="-1"]:focus { outline: none; }
+
+/* Contact headline letters react to the pointer (--p: 0 → 1 = distance falloff) */
+.reactive-char {
+  --p: 0;
+  transform: translateY(calc(var(--p) * -0.14em)) rotate(calc(var(--p) * -6deg)) scale(calc(1 + var(--p) * 0.08));
+  color: color-mix(in oklab, var(--accent-text) calc(var(--p) * 100%), var(--fg));
+  transition: transform 0.6s var(--ease-out-expo), color 0.4s var(--ease-out-expo);
+}
+
+/* Safety net: if JavaScript fails, never leave content hidden. (The loader has its own
+   5s failsafe in src/app/loader.ts.) */
+html:not(.is-ready) .hero-char,
+html:not(.is-ready) .fade-in-ready {
+  animation: char-rise 1s var(--ease-out-expo) 7.2s forwards;
+}
