@@ -3,13 +3,13 @@
  *  ALL SITE TEXT LIVES HERE.
  *  Edit this file to change anything you read on the website.
  *  Placeholders to replace are written in CAPS:
- *    SITE_URL
+ *    (none left)
  * ─────────────────────────────────────────────────────────────
  */
 
 export const site = {
   /** Your deployed URL, e.g. "https://lj-deseo.vercel.app" (used for SEO, sitemap, OG). */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://SITE_URL.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://portfolio-tan-two-95.vercel.app",
   title: "Laila Jane “Lj” Padolina — Web & Mobile Developer",
   description:
     "Portfolio of Laila Jane “Lj” Padolina, a Web & Mobile Developer who builds every layer of a product — database, API and the web or mobile app on top.",
