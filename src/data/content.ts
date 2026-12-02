@@ -166,6 +166,8 @@ export type Project = {
   overview: string;
   highlights: string[];
   role: string;
+  /** Group members (shown in the case study). Mark yourself with "(Me)". */
+  team?: string[];
   links?: { label: string; href: string }[];
 };
 
@@ -214,6 +216,7 @@ export const projects: Project[] = [
       "Firebase sign-in with 6-digit email codes sent through Brevo, plus 50+ automated API tests",
     ],
     role: "Capstone project — full-stack development",
+    team: ["Ralph Gian Villapando", "Kristine Claire Aurin", "Laila Jane Padolina (Me)"],
     links: [{ label: "GitHub", href: "https://github.com/Padolinalj/Wash-Hub" }],  },
   {
     slug: "lokalit",
@@ -248,6 +251,7 @@ export const projects: Project[] = [
       "Accessible by design: English and Filipino, WCAG AA contrast, reduced-motion support and an in-app usability (SUS) survey",
     ],
     role: "HCI102 team project — frontend development",
+    team: ["John Raymell Pabellosa", "Joshua Arevalo", "Ralph Gian Villapando", "Kurt Uzl Alpuerto", "Laila Jane Padolina (Me)"],
     links: [{ label: "GitHub", href: "https://github.com/Padolinalj/LokalIT" }],
   },
   {
@@ -274,6 +278,7 @@ export const projects: Project[] = [
       "Share extra food with neighbours",
     ],
     role: "Team member — mobile app",
+    team: ["John Rymell Pabellosa", "Kurt Uzl Alpuerto", "Laila Jane Padolina (Me)"],
     links: [{ label: "GitHub", href: "https://github.com/Padolinalj/SaveBite" }],
   },
 ];

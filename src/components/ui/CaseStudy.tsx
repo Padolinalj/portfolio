@@ -109,6 +109,30 @@ export function CaseStudyBody({ project }: { project: Project }) {
             <dt className="label-mono text-muted">Role</dt>
             <dd className="mt-1 font-display text-lg leading-snug">{project.role}</dd>
           </div>
+          {project.team?.length ? (
+            <div className="col-span-2">
+              <dt className="label-mono text-muted">Team</dt>
+              <dd>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {project.team.map((name) => {
+                    const me = /\(me\)\s*$/i.test(name);
+                    return (
+                      <li
+                        key={name}
+                        className={cn(
+                          "rounded-full border px-3 py-1 text-sm",
+                          me ? "border-accent text-accent-text" : "border-line",
+                        )}
+                      >
+                        {me ? name.replace(/\s*\(me\)\s*$/i, "") : name}
+                        {me && <span className="label-mono ml-1.5 opacity-80">(me)</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </dd>
+            </div>
+          ) : null}
         </dl>
         <ProjectLinks project={project} className="mt-6" />
       </div>
