@@ -42,7 +42,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: (p: Projec
               <h3 data-agent="type" data-agent-label="Title" className="text-display-md mt-6 font-semibold">
                 {project.title}
               </h3>
-              <p className="mt-4 max-w-md text-muted md:text-lg">{project.summary}</p>
+              <p data-agent="type" className="mt-4 max-w-md text-muted md:text-lg">{project.summary}</p>
             </div>
             <div className="grid gap-6">
               <ul className="flex flex-wrap gap-2" aria-label="Technologies">
@@ -169,15 +169,15 @@ export function Projects() {
             className="container-x flex flex-col gap-6 md:gap-8 lg:motion-safe:w-max lg:motion-safe:max-w-none lg:motion-safe:flex-row lg:motion-safe:items-stretch lg:motion-safe:pr-[8vw]"
           >
             <div className="flex shrink-0 flex-col justify-between gap-8 pb-6 lg:motion-safe:w-[min(34vw,30rem)] lg:motion-safe:pb-0">
-              <RevealHeading id="work-title" index="02" eyebrow="Selected work" agent>
-                Things I’ve shipped.
+              <RevealHeading id="work-title" index="02" eyebrow="Projects" agent>
+                Projects I&apos;ve worked on
               </RevealHeading>
               <div className="grid gap-4">
-                <p className="max-w-sm text-muted">
-                  Three products — each one touching the database, the API and the app. Open any card for the full case study.
+                <p data-agent="type" className="max-w-sm text-muted">
+                  Three projects from school, from our capstone to group requirements. Click a card to see how we built it and what I worked on.
                 </p>
                 <span className="label-mono hidden items-center gap-2 text-muted lg:motion-safe:inline-flex">
-                  Keep scrolling <ArrowRight aria-hidden="true" className="size-3.5" />
+                  Scroll for more <ArrowRight aria-hidden="true" className="size-3.5" />
                 </span>
               </div>
             </div>
@@ -187,8 +187,8 @@ export function Projects() {
             ))}
 
             <div className="flex shrink-0 flex-col justify-center gap-6 rounded-[1.75rem] border border-dashed border-line p-8 lg:motion-safe:w-[min(30vw,24rem)]">
-              <p className="font-display text-3xl font-semibold leading-tight">More in the works.</p>
-              <p className="text-muted">New builds land on GitHub first.</p>
+              <p data-agent="type" className="font-display text-3xl font-semibold leading-tight">More in the works.</p>
+              <p data-agent="type" className="text-muted">New builds land on GitHub first.</p>
               {isPlaceholder(contact.github) ? (
                 <span className="label-mono text-muted">Add your GitHub link in content.ts</span>
               ) : (

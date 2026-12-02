@@ -47,7 +47,7 @@ export function Journey() {
     <section ref={root} id="journey" aria-labelledby="journey-title" data-agent-section className="relative py-[clamp(6rem,14vw,12rem)]">
       <div className="container-x">
         <RevealHeading id="journey-title" index="04" eyebrow="Journey" agent>
-          From first class to first commit.
+          My journey so far
         </RevealHeading>
 
         <ol data-timeline className="relative mt-16 md:mt-24">
@@ -67,13 +67,13 @@ export function Journey() {
                   <span className="size-2 rounded-full bg-spark" />
                 </span>
                 <div className={right ? "md:col-start-2" : "md:pr-8 md:text-right"}>
-                  <p data-node-body className="font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.05em] text-accent-text">
+                  <p data-node-body data-agent="type" className="font-display text-[clamp(2.5rem,6vw,5rem)] font-bold leading-none tracking-[-0.05em] text-accent-text">
                     {step.year}
                   </p>
                   <h3 data-node-body data-agent="type" data-agent-label={step.year} className="mt-3 font-display text-xl font-semibold md:text-2xl">
                     {step.title}
                   </h3>
-                  <p data-node-body className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>
+                  <p data-node-body data-agent="type" className={`mt-3 max-w-md text-muted ${right ? "" : "md:ml-auto"}`}>
                     {step.body}
                   </p>
                 </div>

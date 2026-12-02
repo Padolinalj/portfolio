@@ -54,7 +54,7 @@ export function RevealHeading({ children, as: Tag = "h2", eyebrow, index, classN
       )}
       <Tag
         id={id}
-        className="text-display-lg font-semibold text-balance"
+        className="text-section font-semibold text-balance"
         {...(agent ? { "data-agent": "type", "data-agent-label": Tag.toUpperCase() } : {})}
       >
         <span className="block overflow-hidden pb-[0.08em]">

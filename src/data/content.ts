@@ -51,6 +51,9 @@ export const hero = {
   /* Poster hero (first view) */
   tag: "Developer • Designer",
   hello: "Hello, I’m",
+  roleLine: "BSIT Student · Web & Mobile Developer",
+  intro:
+    "I'm a 4th-year IT student from Lucena City who enjoys building web and mobile apps. Currently looking for an OJT placement where I can learn and contribute.",
   giantWord: "PORTFOLIO",
   cta: "View my work",
   /** CONFIRM these numbers. */
@@ -174,7 +177,7 @@ export const projects: Project[] = [
     year: "2026",
     label: "Capstone",
     summary:
-      "A car wash locating, booking and management system for the Philippines — one API behind a customer app, an Owner Portal and an Admin Portal.",
+      "Our capstone project. Customers can find and book nearby car washes in Lucena City, while shop owners and admins manage bookings through their own web portals.",
     cover: "/images/projects/washhub-ph/cover.webp",
     coverAlt:
       "WashHub PH Owner Portal dashboard in a browser window, next to the customer app on a phone showing a map of carwashes in Lucena",
@@ -219,7 +222,7 @@ export const projects: Project[] = [
     year: "2025",
     label: "Team of 5",
     summary:
-      "A barangay document request system: residents request certificates from their phone and track every step live, while staff process them from a web dashboard.",
+      "A barangay document request system where residents can request documents online and track them until they're ready for pickup.",
     cover: "/images/projects/lokalit/cover.webp",
     coverAlt:
       "LokalIT barangay staff dashboard with request charts in a browser window, next to the resident app on a phone choosing a document to request",
@@ -253,7 +256,8 @@ export const projects: Project[] = [
     title: "SaveBite",
     year: "2025",
     label: "Mini project",
-    summary: "A small React Native / Expo app for reducing food waste: track your pantry, then cook or share food before it expires.",
+    summary:
+      "A mobile app that helps households reduce food waste by tracking expiry dates, sending reminders, suggesting recipes, and letting neighbors share extra food.",
     cover: "/images/projects/savebite/cover.webp",
     coverAlt: "SaveBite mobile app on two phones: the Home screen with an impact summary, and My Pantry listing food with days left",
     accent: "ink",
@@ -274,19 +278,19 @@ export const projects: Project[] = [
   },
 ];
 
-export type SkillGroup = { layer: string; code: string; skills: string[] };
+export type SkillGroup = { layer: string; skills: string[] };
 
 /** Skills grouped by the layer of the stack they live in. Names must match `projects[].skills`. */
 export const skillGroups: SkillGroup[] = [
-  { layer: "Database", code: "L1", skills: ["PostgreSQL", "MySQL", "SQL", "Firebase", "Supabase"] },
-  { layer: "API", code: "L2", skills: ["Node.js", "Express", "Laravel", "PHP", "REST APIs", "WebSocket"] },
-  { layer: "App", code: "L3", skills: ["React Native", "Expo", "JavaScript", "TypeScript", "Next.js", "Tailwind CSS", "Leaflet"] },
-  { layer: "Tooling", code: "L4", skills: ["Git/GitHub", "Render"] },
+  { layer: "Frontend & Mobile", skills: ["React Native", "Expo", "JavaScript", "TypeScript", "Next.js", "Tailwind CSS", "Leaflet"] },
+  { layer: "Backend", skills: ["Node.js", "Express", "Laravel", "PHP", "REST APIs", "WebSocket"] },
+  { layer: "Database", skills: ["PostgreSQL", "MySQL", "SQL", "Firebase", "Supabase"] },
+  { layer: "Tools", skills: ["Git/GitHub", "Render"] },
 ];
 
 export const skillsCopy = {
-  heading: "Pick a skill, see where it shipped.",
-  hint: "Hover or tap a skill to light up the projects that use it.",
+  heading: "Tools I use",
+  hint: "Click a skill to see which of my projects used it.",
   noneLabel: "Practising — not in a featured project yet",
 };
 
@@ -294,28 +298,28 @@ export const skillsCopy = {
 export const journey = [
   {
     year: "2023",
-    title: "Started BS Information Technology",
-    body: "Enrolled at Manuel S. Enverga University Foundation, College of Computing and Multimedia Studies — major in Web and Mobile Application.",
+    title: "Started BSIT at MSEUF",
+    body: "I enrolled at Manuel S. Enverga University Foundation and chose Web and Mobile Application as my major.",
   },
   {
     year: "2024",
-    title: "Building the foundations",
-    body: "Programming, databases and web and mobile development — the layers every later project stands on.",
+    title: "Learning the basics",
+    body: "I took classes in programming, databases, and web and mobile development.",
   },
   {
     year: "2025",
-    title: "First team projects",
-    body: "Shipped SaveBite with a team of three and built the LokalIT frontend with a team of five.",
+    title: "Group projects",
+    body: "I built SaveBite with a team of three and worked on the LokalIT frontend with a team of five.",
   },
   {
     year: "2026",
     title: "Capstone and OJT",
-    body: "Built WashHub PH as my capstone with my group, and getting ready for on-the-job training.",
+    body: "My group and I built WashHub PH for our capstone. I'm also getting ready for my on-the-job training.",
   },
   {
     year: "2027",
-    title: "Graduation — and what’s next",
-    body: "Finishing the degree and starting a career in web development.",
+    title: "Graduation",
+    body: "I plan to finish my degree and start working in web development.",
   },
 ];
 
@@ -356,8 +360,8 @@ export const certificates = {
 
 export const contactCopy = {
   eyebrow: "Contact",
-  headline: "Let’s build something",
-  body: "Have an OJT slot, a project or a question? My inbox is open.",
+  headline: "Get in touch",
+  body: "I'm open to OJT opportunities and always happy to talk about projects. The fastest way to reach me is by email.",
   copyLabel: "Copy email",
   copiedLabel: "Copied!",
 };

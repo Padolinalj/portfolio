@@ -38,10 +38,7 @@ export class Agent {
     el.style.setProperty("--c", color);
     el.innerHTML =
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2 3 19.5 8.2 14.6 11.6 21.6 14.6 20.2 11.3 13.3 18.4 13.3Z" fill="var(--c)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-    const pill = document.createElement("span");
-    pill.className = "lb-agent-pill";
-    pill.textContent = name;
-    el.append(pill);
+    // just the arrow (no name pill)
     layer.append(el);
     this.el = el;
   }

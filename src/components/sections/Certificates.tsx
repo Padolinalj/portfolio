@@ -17,7 +17,7 @@ export function Certificates() {
         <RevealHeading id="certs-title" index="05" eyebrow="Achievements" agent>
           {certificates.heading}
         </RevealHeading>
-        <p data-reveal className="mt-6 max-w-xl text-muted">
+        <p data-reveal data-agent="type" className="mt-6 max-w-xl text-muted">
           {certificates.intro}
         </p>
 
@@ -47,7 +47,7 @@ export function Certificates() {
                   <h3 data-agent="type" data-agent-label="Title" className="font-display text-2xl font-semibold tracking-tight">
                     {c.title}
                   </h3>
-                  <p className="mt-2 text-muted">
+                  <p data-agent="type" className="mt-2 text-muted">
                     {c.issuer} · {c.year}
                   </p>
                 </div>

@@ -222,20 +222,20 @@ export function About() {
   useReveal(root);
 
   return (
-    <section ref={root} id="about" aria-labelledby="about-title" className="relative py-[clamp(6rem,14vw,12rem)]">
+    <section ref={root} id="about" aria-labelledby="about-title" data-agent-section className="relative py-[clamp(6rem,14vw,12rem)]">
       {/* Desktop: text + terminal left (cols 1–6), stack right (cols 7–12) centred on the headline + bio.
           Tablet/mobile (natural order): headline + bio → stack → terminal. */}
       <div className="container-x grid gap-x-10 gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1">
-          <RevealHeading id="about-title" index="01" eyebrow="About">
+          <RevealHeading id="about-title" index="01" eyebrow="About" agent>
             {about.heading}
           </RevealHeading>
 
           <div className="mt-10 grid max-w-[65ch] gap-6 text-lg leading-relaxed text-muted md:text-xl">
-            <p data-reveal className="text-fg">
+            <p data-reveal data-agent="type" className="text-fg">
               {about.paragraphs[0]}
             </p>
-            <p data-reveal>
+            <p data-reveal data-agent="type">
               <LinkedBio text={about.paragraphs[1]} active={active} />
             </p>
           </div>

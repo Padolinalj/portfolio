@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ArrowUpRight, FileText } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -55,7 +55,7 @@ function ReactiveHeadline({ text }: { text: string }) {
 
   const words = text.split(" ");
   return (
-    <h2 ref={ref} id="contact-title" aria-label={text} className="text-display-xl font-bold">
+    <h2 ref={ref} id="contact-title" aria-label={text} data-agent="type" className="text-section font-bold">
       {words.map((w, wi) => (
         <span key={wi} aria-hidden="true" className="inline-block whitespace-nowrap">
           {w.split("").map((ch, ci) => (
@@ -84,7 +84,7 @@ export function Contact() {
   ];
 
   return (
-    <section ref={root} id="contact" aria-labelledby="contact-title" className="dot-grid relative overflow-hidden border-t border-line py-[clamp(6rem,14vw,12rem)]">
+    <section ref={root} id="contact" aria-labelledby="contact-title" data-agent-section className="dot-grid relative overflow-hidden border-t border-line py-[clamp(6rem,14vw,12rem)]">
       <div className="container-x">
         <p data-reveal className="label-mono mb-8 flex items-center gap-3 text-muted">
           <span className="text-accent-text">06</span>
@@ -93,9 +93,9 @@ export function Contact() {
         </p>
         <ReactiveHeadline text={contactCopy.headline} />
 
-        <div className="mt-14 grid gap-10 md:grid-cols-2 md:items-end">
+        <div className="mt-8 grid gap-10 md:grid-cols-2 md:items-end md:mt-10">
           <div data-reveal className="grid gap-6">
-            <p className="max-w-md text-lg text-muted">{contactCopy.body}</p>
+            <p data-agent="type" className="max-w-md text-lg text-muted">{contactCopy.body}</p>
             <div className="flex flex-wrap items-center gap-3">
               {!isPlaceholder(contact.email) && (
                 <Magnetic>

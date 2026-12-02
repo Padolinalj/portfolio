@@ -388,10 +388,10 @@ export function Hero() {
               </span>
             </h1>
             <p data-build="rest" className="mt-5 font-display text-xl font-semibold text-accent-text md:text-2xl">
-              {person.role}
+              {hero.roleLine}
             </p>
-            <p data-build="rest" className="mt-3 max-w-sm text-base leading-relaxed text-muted md:text-lg">
-              {person.tagline}
+            <p data-build="rest" className="mt-3 max-w-md text-base leading-relaxed text-muted md:text-lg xl:max-w-[30rem]">
+              {hero.intro}
             </p>
             <div data-build="rest" className="mt-7">
               <Magnetic>

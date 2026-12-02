@@ -16,7 +16,7 @@ const ROSTER = [
   { name: "Data", color: "#0ea5b7" },
 ];
 const LAYERS_PER_TARGET = 7;
-const MAX_PARALLEL = 2; // per section, so it reads clearly
+const MAX_PARALLEL = 3; // per section, so it reads clearly but keeps pace
 const START_DELAY = 1100; // let the hero's own entrance play first
 
 type Section = {

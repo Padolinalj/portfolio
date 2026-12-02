@@ -107,7 +107,7 @@ export class Typer {
 
   /** Type it in, 30–60ms per char with jitter and a small pause on spaces. */
   async type(wait: (ms: number) => Promise<void>, stopped: () => boolean) {
-    const speed = this.total > 34 ? 34 / this.total : 1; // long lines type faster
+    const speed = this.total > 20 ? 20 / this.total : 1; // long lines type faster (each line ~1s max)
     for (let k = 1; k <= this.total; k++) {
       this.setTyped(k);
       const ch = this.text[k - 1];

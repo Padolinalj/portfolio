@@ -138,6 +138,13 @@
   letter-spacing: -0.045em;
 }
 
+/* Section headlines (About, Projects, Skills, Journey, Certificates, Contact) */
+@utility text-section {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
 @utility text-display-md {
   font-size: clamp(2rem, 4.5vw, 4.5rem);
   line-height: 0.98;

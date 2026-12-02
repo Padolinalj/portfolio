@@ -18,23 +18,22 @@ export function Skills() {
   const matches = active ? projects.filter((p) => p.skills.includes(active)) : projects;
 
   return (
-    <section ref={root} id="skills" aria-labelledby="skills-title" className="relative py-[clamp(6rem,14vw,12rem)]">
+    <section ref={root} id="skills" aria-labelledby="skills-title" data-agent-section className="relative py-[clamp(6rem,14vw,12rem)]">
       <div className="container-x">
-        <RevealHeading id="skills-title" index="03" eyebrow="Skills">
+        <RevealHeading id="skills-title" index="03" eyebrow="Skills" agent>
           {skillsCopy.heading}
         </RevealHeading>
-        <p data-reveal className="mt-6 max-w-xl text-muted">
+        <p data-reveal data-agent="type" className="mt-6 max-w-xl text-muted">
           {skillsCopy.hint}
         </p>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Skill layers */}
           <div className="grid gap-4 lg:col-span-7" onMouseLeave={() => setHovered(null)}>
-            {[...skillGroups].reverse().map((group) => (
+            {skillGroups.map((group) => (
               <div key={group.layer} data-reveal className="dot-grid rounded-2xl border border-line p-5 md:p-6">
                 <div className="mb-4 flex items-center gap-3">
-                  <span className="label-mono text-accent-text">{group.code}</span>
-                  <h3 className="font-display text-xl font-semibold tracking-tight">{group.layer}</h3>
+                  <h3 data-agent="type" className="font-display text-xl font-semibold tracking-tight">{group.layer}</h3>
                   <span aria-hidden="true" className="h-px flex-1 border-t border-dashed border-line" />
                 </div>
                 <ul className="flex flex-wrap gap-2">
@@ -81,9 +80,11 @@ export function Skills() {
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
               <div className="flex items-baseline justify-between border-b border-line pb-4">
-                <h3 className="label-mono text-muted">Shipped with {active ? <span className="text-accent-text">{active}</span> : "everything"}</h3>
+                <h3 className="label-mono text-muted">
+                  Projects{active && <span className="text-accent-text"> · {active}</span>}
+                </h3>
                 <span className="label-mono text-muted" aria-live="polite">
-                  {matches.length} / {projects.length}
+                  {matches.length} {matches.length === 1 ? "project" : "projects"}
                 </span>
               </div>
               <ul className="mt-2">
